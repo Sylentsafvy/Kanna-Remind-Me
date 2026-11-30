@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanna Remind ME</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="loading-screen">
+        <div class="loading-container">
+            <div class="loading-left">
+                <h1 class="loading-title">SYLENTSAFV</h1>
+                <div class="loading-blocks" id="loading-blocks">
+                    <span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+            <img src="asset/kanna-kanaan.png" alt="Kanna" class="loading-kanna">
+        </div>
+    </div>
+    <div id="bg-layer"></div>
+    <div class="kanna-container">
+        <button class="kanna-info" id="kannainfo">i</button>
+        <div id="timer-view" class="timer-view">
+            <div class="timer">
+                <span id="hours">00</span>:<span id="minutes">00</span>:<span id="seconds">00</span>    
+            </div>
+            <div class="timer-subinfo">
+            <p id="currenttime">00:00:00</p>
+            <span class="focus-kanna">● FOCUS</span>
+            </div>
+            <div class="timer-task-roller">
+                <button id="prev-task-btn"><</button>
+                <span id="current-task-display">No recent task</span>
+                <button id="next-task-btn">></button>
+            </div>
+           <p class="quote">if you poor, be rich</p>
+        </div>
+        <div id="task-view" class="hidden">
+            <h2>Tasks</h2>
+            <div class="task-input-row">
+                <input type="text" id="task-input" placeholder="what will you will focus on?">
+                <button id="add-task-btn">Add</button>
+            </div>
+            <ul id="task-list"></ul>
+        </div>
+        <div id="settings-view" class="hidden">
+            <div class="settings-header">
+                <span id="settings-title">customization</span>
+                <button id="settings-switch-btn">Timer ⇄</button>
+            </div>
+            <div id="tab-custom" class="settings-tab">
+                <div class="wallpaper-grid">
+                    <div class="preset-card active" data-bg="asset/kannabck.jpg"></div>
+                    <div class="preset-card" data-bg="asset/kannabck.jpg"></div>
+                    <div class="preset-card" data-bg="asset/kannabck.jpg"></div>
+                    <div class="preset-card" data-bg="asset/kannabck.jpg"></div>
+                </div>
+                <label class="custom-file-btn">
+                    add custom wallpaper
+                    <input type="file" id="wallpaper-file" accept="image/*">
+                </label>
+                <div class="color-swatches">
+                    <span class="swatch active" data-color="#5a58bb" style="background: #5a58bb;"></span>
+                    <span class="swatch" data-color="#1e88e5" style="background: #1e88e5;"></span>
+                    <span class="swatch" data-color="#2e7d32" style="background: #2e7d32;"></span>
+                    <span class="swatch" data-color="#c2185b" style="background: #c2185b;"></span>
+                    <span class="swatch" data-color="#e65100" style="background: #e65100;"></span>
+                    <span class="swatch" data-color="#6a1b9a" style="background: #6a1b9a;"></span>
+                    <span class="swatch" data-color="#37474f" style="background: #37474f;"></span>
+                </div>
+                <div class="slider-group">
+                    <input type="range" id="blur-slider" min="0" max="70" value="25">
+                    <label for="blur-slider">blur</label>
+                </div>
+                <div class="slider-group">
+                    <input type="range" id="dim-slider" min="0" max="100" value="10">
+                    <label for="dim-slider">dim</label>
+                </div>
+                <div class="sound-config-section">
+                    <h4 class="section-title">Alarm Sound</h4>
+                    <div class="sound-controls-row">
+                        <label class="custom-file-btn sound-upload-btn">
+                            choose audio
+                            <input type="file" id="sound-file" accept="audio/*">
+                        </label>
+                        <button id="test-sound-btn" class="test-sound-btn" type="button">▶ Test</button>
+                    </div>
+                    <p id="sound-filename" class="sound-filename">Default Chime</p>
+                </div>
+            </div>
+            <div id="tab-timer" class="settings-tab hidden">
+                <h4 class="section-title">Timer Duration</h4>
+                <div class="timer-config-row">
+                    <div class="config-item">
+                        <label>Focus</label>
+                        <input type="number" id="focus-min-input" min="1" max="180" value="25">
+                    </div>
+                    <div class="config-item">
+                        <label>Break</label>
+                        <input type="number" id="break-min-input" min="1" max="60" value="5">
+                    </div>
+                </div>
+                <button id="save-time-btn" class="save-btn">Apply</button>
+            </div>
+        </div>
+        <div class="kanna-dock-group">
+            <img src="asset/kanna-info.png" alt="Kannafigure" class="character">
+            <button id="kanna-toggle" class="kanna-tab-btn">Kanna :3</button>
+            <div class="feature-bar-kannaw">
+                <button id="reset-btn" class="dock-icon-btn" title="Reset">
+                    <img src="asset/reset.png" alt="Reset">
+                </button>
+                <button id="start-btn" class="main-start-btn">START</button>
+                <button id="settings-btn" class="dock-icon-btn" title="Settings">
+                    <img src="asset/settings.png" alt="Settings">
+                </button>
+                <button id="task-toggle">Tasks</button>
+            </div>
+        </div>
+    </div>
+    <script src="kannalogic.js"></script>
+</body>
+</html>
